@@ -5,6 +5,8 @@ import { TOOLS, fileMime, type Tool } from "@/lib/tools";
 import { SiteShell } from "./SiteShell";
 import type { OutFile } from "@/lib/convert";
 import { ToolSelector, toolLabel } from "./ToolSelector";
+import type { WorkspacePreset } from "@/lib/seo-pages";
+import { SITE_NAME, SITE_ORIGIN } from "@/lib/site";
 
 function Thumb({ file }: { file: File }) {
   const [url, setUrl] = useState("");
@@ -16,17 +18,17 @@ function Thumb({ file }: { file: File }) {
   return url ? <img src={url} alt="" className="h-12 w-12 shrink-0 rounded border border-border object-cover" /> : <FileText className="h-8 w-8 shrink-0 text-primary" />;
 }
 
-export function ToolWorkspace({ tool }: { tool: Tool }) {
+export function ToolWorkspace({ tool, preset }: { tool: Tool; preset?: WorkspacePreset }) {
   const [files, setFiles] = useState<File[]>([]);
   const [results, setResults] = useState<OutFile[]>([]);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [drag, setDrag] = useState(false);
-  const [quality, setQuality] = useState(70);
-  const [targetKB, setTargetKB] = useState(50);
-  const [value, setValue] = useState("50");
-  const [mode, setMode] = useState("percent");
+  const [quality, setQuality] = useState(preset?.quality ?? 70);
+  const [targetKB, setTargetKB] = useState(preset?.kb ?? 50);
+  const [value, setValue] = useState(preset?.resizeValue ?? "50");
+  const [mode, setMode] = useState(preset?.resizeMode ?? "percent");
   const [ranges, setRanges] = useState("");
   const [strength, setStrength] = useState(50);
   const [customKB, setCustomKB] = useState("30");
@@ -150,6 +152,7 @@ export function ToolPage({ tool }: { tool: Tool }) {
 }
 
 export function toolHead(tool: Tool) {
+  const canonical = new URL(`/${tool.slug}`, SITE_ORIGIN).href;
   return {
     meta: [
       { title: tool.title },
@@ -157,10 +160,11 @@ export function toolHead(tool: Tool) {
       { property: "og:title", content: tool.title },
       { property: "og:description", content: tool.description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: `/${tool.slug}` },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:url", content: canonical },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `/${tool.slug}` }],
+    links: [{ rel: "canonical", href: canonical }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: tool.name, description: tool.description, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) },
     ],

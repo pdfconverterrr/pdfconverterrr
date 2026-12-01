@@ -23,7 +23,7 @@ export interface SeoPage {
   preset?: WorkspacePreset;
 }
 
-const BRAND = " | ConvertKit";
+const BRAND = " | JustFile";
 
 function kbLabel(kb: number) {
   return kb >= 1024 ? `${kb % 1024 === 0 ? kb / 1024 : (kb / 1024).toFixed(1)} MB` : `${kb} KB`;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, Download, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SITE_NAME, SITE_ORIGIN } from "@/lib/site";
 
 /** Shared "download complete" card for generated PDFs. Auto-downloads once, then offers open/again. */
 export function PdfResult({ blob, name, onReset }: { blob: Blob; name: string; onReset: () => void }) {
@@ -22,12 +23,13 @@ export function PdfResult({ blob, name, onReset }: { blob: Blob; name: string; o
 }
 
 export function pageHead(path: string, title: string, description: string) {
+  const canonical = new URL(path, SITE_ORIGIN).href;
   return {
     meta: [
       { title }, { name: "description", content: description },
       { property: "og:title", content: title }, { property: "og:description", content: description },
-      { property: "og:type", content: "website" }, { property: "og:url", content: path }, { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" }, { property: "og:site_name", content: SITE_NAME }, { property: "og:url", content: canonical }, { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: canonical }],
   };
 }

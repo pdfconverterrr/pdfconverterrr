@@ -8,18 +8,19 @@ import { TOOLS } from "@/lib/tools";
 import { ToolSelector, toolLabel } from "@/components/ToolSelector";
 import { readHistory, clearHistory, type HistoryItem } from "@/lib/history";
 
-const TITLE = "ConvertKit – Free All-in-One PDF & Image Converter (No Upload)";
-const DESC = "Convert PDF to JPG, JPG to PDF, merge & split PDF, compress photos to 20/50 KB, make a resume – free, 100% in your browser, no upload.";
+const TITLE = "JustFile – Free PDF & Image Converter, Compressor and Resizer";
+const DESC = "Convert PDF to JPG, create PDF from images, merge or split PDFs, and compress or resize photos. Free browser tools; files stay on your device.";
 
 const FAQ = [
   ["Are my files uploaded to a server?", "No. Every conversion runs inside your own browser using HTML5 Canvas and PDF libraries. Your files never leave your phone or computer."],
-  ["Is ConvertKit really free?", "Yes. There is no sign-up, no watermark and no daily limit, because we pay no server cost for processing your files."],
+  ["Is JustFile free to use?", "Yes. There is no sign-up or watermark. Large files may be limited by the memory available on your device."],
   ["How do I compress a photo to 20 KB or 50 KB for a government form?", "Open “Photo to 20/50 KB”, pick your photo, tap the 20 KB or 50 KB preset and download. The tool automatically finds the best quality under that size."],
-  ["Where does my downloaded file go?", "Images go to Downloads and appear in your Gallery after a few seconds. PDFs are saved in the Downloads or Files app."],
-  ["Does it work offline and on mobile?", "Yes. Once the page has loaded, conversions work on any modern mobile or desktop browser, even on slow internet."],
+  ["Where does my downloaded file go?", "Your browser usually saves files to Downloads. Check Downloads or Files; whether an image also appears in Gallery depends on your phone and browser."],
+  ["Does it work on mobile?", "Yes. The tools work in current mobile and desktop browsers. Conversion happens on your device after the page loads."],
 ] as const;
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITLE },
@@ -27,12 +28,13 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:site_name", content: "JustFile" },
+      { property: "og:url", content: "https://justfile.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://justfile.lovable.app/" }],
     scripts: [
-      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "ConvertKit", description: DESC, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) },
+      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "JustFile", description: DESC, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) },
       { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }) },
     ],
   }),
