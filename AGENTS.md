@@ -13,3 +13,4 @@
 - Reuse the same conversion workspace on the home and dedicated tool pages so validation and download behavior remain consistent.
 - Reuse a shared tool selector above both workspaces to keep available formats and selection states consistent.
 - Use a real file input over the selection surface and direct blob download links for gesture-driven browser actions; do not depend exclusively on programmatic clicks.
+- Keep brand and canonical-origin values centralized in `src/lib/site.ts` so page metadata stays consistent.
